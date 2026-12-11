@@ -1,4 +1,4 @@
-package ch.bbcag;
+package ch.bbcag.day1;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -6,9 +6,9 @@ import java.util.Map;
 
 public class InventoryHandler {
     private final Map<Integer, Integer> idMap;
-    private final FileParser parser;
+    private final FileParser<Integer> parser;
 
-    public InventoryHandler(FileParser parser) {
+    public InventoryHandler(FileParser<Integer> parser) {
         this.idMap = new HashMap<>();
         this.parser = parser;
     }

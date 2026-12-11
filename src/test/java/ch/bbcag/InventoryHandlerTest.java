@@ -1,5 +1,7 @@
 package ch.bbcag;
 
+import ch.bbcag.day1.FileParser;
+import ch.bbcag.day1.InventoryHandler;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

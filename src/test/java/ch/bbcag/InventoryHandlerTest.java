@@ -3,14 +3,14 @@ package ch.bbcag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class InventoryHandlerTest {
 
-    @Test
-    void testGetProductOfMostUsedIds() {
-        var parser = new FileParser() {
+    private FileParser getInstructions() {
+        return new FileParser() {
             @Override
             public List<Integer> parseInstructions() {
                 return List.of(
@@ -38,8 +38,19 @@ class InventoryHandlerTest {
                 );
             }
         };
+    }
 
+    @Test
+    void testGetProductOfMostUsedIds() {
+        var parser = getInstructions();
         var handler = new InventoryHandler(parser);
-        assertEquals(186276, handler.getProductOfMostUsedIds());
+        assertEquals(186276, handler.getProductOfExtremelyUsedIds(Map.Entry.<Integer, Integer>comparingByValue().reversed()));
+    }
+
+    @Test
+    void testGetProductOfLeastUsedIds() {
+        var parser = getInstructions();
+        var handler = new InventoryHandler(parser);
+        assertEquals(193050, handler.getProductOfExtremelyUsedIds(Map.Entry.comparingByValue()));
     }
 }
